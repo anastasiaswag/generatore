@@ -39,13 +39,30 @@ if not DATA_EN.exists():
 # termini tecnici espressi in modo diverso rispetto ai label ESCO
 DEFAULT_THRESHOLD = 0.78
 
-# Tag-categoria Coursera da ignorare (appaiono in fondo alla lista Skills)
-# pattern: tutto minuscolo con trattini, >1 trattino → slug di categoria
+# Il campo Skills di Coursera ha questa forma:
+#     "tag1  tag2  ...  ultimo tag dominio categoria"
+# i tag veri sono separati da DUE spazi, ma in coda ci sono due slug di
+# classificazione (dominio e categoria, es. "computer-science software-development")
+# separati dall'ultimo tag da UN SOLO spazio. Un semplice split sul doppio spazio
+# li lascia attaccati all'ultimo tag («euler's totient function computer-science
+# software-development»), che poi viene mappato su ESCO come se fosse una
+# competenza: causa documentata in docs/revisione_corsi.md (>= 16 raccomandazioni
+# su 65, nessuna pertinente).
+# Gli slug di dominio sono un vocabolario chiuso (11 valori su 3522 corsi):
+# 3517 corsi su 3522 terminano con «dominio categoria».
+_DOMINI_COURSERA = frozenset({
+    "business", "computer-science", "data-science", "life-sciences",
+    "physical-science-and-engineering", "social-sciences",
+    "arts-and-humanities", "information-technology", "language-learning",
+    "personal-development", "math-and-logic",
+})
+
+# Slug isolati (per i pochi tag che sono solo uno slug)
 _SLUG_CATEGORY_RE = re.compile(
     r"^(information-technology|data-science|computer-science|"
     r"business|business-strategy|physical-science-and-engineering|"
     r"arts-and-humanities|social-sciences|health|language-learning|"
-    r"math-and-logic|personal-development|social-sciences)$",
+    r"math-and-logic|personal-development|life-sciences)$",
     re.IGNORECASE,
 )
 
@@ -61,14 +78,28 @@ _LEVEL_MAP = {
 
 # ── Funzioni di supporto ──────────────────────────────────────────────────────
 
+def _togli_slug_finali(raw: str) -> str:
+    """
+    Rimuove gli slug «dominio categoria» in coda al campo Skills.
+    Si divide su UN spazio (non due) in modo che gli spazi doppi restino
+    intatti nel testo ricomposto.
+    """
+    token = raw.rstrip().split(" ")
+    if len(token) >= 2 and token[-2] in _DOMINI_COURSERA:
+        return " ".join(token[:-2]).rstrip()
+    return raw.strip()
+
+
 def parse_skills(raw: str) -> list[str]:
     """
     Parsa il campo Skills di Coursera.
-    Separatore: doppio spazio "  "
-    Filtra: tag corti, slug di categoria, tag puri numerici.
+    1. toglie gli slug finali «dominio categoria» (attaccati all'ultimo tag)
+    2. separa i tag sul doppio spazio
+    3. filtra: tag corti, slug isolati, tag puramente numerici, doppioni
     """
     tags = []
-    for tag in raw.split("  "):
+    visti = set()
+    for tag in re.split(r"\s{2,}", _togli_slug_finali(raw)):
         tag = tag.strip()
         if not tag or len(tag) < 3:
             continue
@@ -76,6 +107,9 @@ def parse_skills(raw: str) -> list[str]:
             continue
         if tag.isdigit():
             continue
+        if tag.lower() in visti:
+            continue
+        visti.add(tag.lower())
         tags.append(tag)
     return tags
 
