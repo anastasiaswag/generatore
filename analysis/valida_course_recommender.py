@@ -172,6 +172,8 @@ def main():
                     help="Situazione d'uso simulata (vedi docstring di _genera_gap)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", dest="out_file", default=str(OUT_FILE))
+    ap.add_argument("--indice", default=str(BASE_DIR / "config" / "course_index.json"),
+                    help="Indice corsi da valutare (default config/course_index.json)")
     args = ap.parse_args()
 
     all_gaps = (_load_all_gaps() if args.storico
@@ -187,7 +189,7 @@ def main():
     unique_gaps = list(unique_by_id.values())
     print(f"[valida_course] Skill mancanti distinte: {len(unique_gaps)}")
 
-    rec = CourseRecommender(str(BASE_DIR / "config" / "course_index.json"))
+    rec = CourseRecommender(args.indice)
 
     coverage_unique   = rec.coverage(unique_gaps)
     coverage_weighted = rec.coverage(all_gaps)

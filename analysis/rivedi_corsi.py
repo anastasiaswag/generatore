@@ -89,13 +89,25 @@ def main() -> None:
     ap.add_argument("--seme", type=int, default=42,
                     help="Seme del campionamento, per riproducibilità")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--indice", default=None,
+                    help="Indice corsi da valutare (default config/course_index.json)")
+    ap.add_argument("--campione-da", default=None,
+                    help="Indice da cui estrarre l'elenco delle competenze campione "
+                         "(default: lo stesso di --indice). Per confrontare due indici "
+                         "sulle STESSE competenze: l'indice di riferimento (baseline).")
+    ap.add_argument("--giudizi-da", default=None,
+                    help="File .md da cui riprendere i giudizi già espressi "
+                         "(default: il file --out, se esiste)")
     args = ap.parse_args()
 
-    if not INDICE.exists():
-        print(f"[ERRORE] Indice non trovato: {INDICE}")
+    indice_path = Path(args.indice) if args.indice else INDICE
+    if not indice_path.is_absolute():
+        indice_path = BASE_DIR / indice_path
+    if not indice_path.exists():
+        print(f"[ERRORE] Indice non trovato: {indice_path}")
         sys.exit(1)
 
-    ci = json.loads(INDICE.read_text(encoding="utf-8"))
+    ci = json.loads(indice_path.read_text(encoding="utf-8"))
     lab = etichette()
 
     # ══ 1. Anomalie strutturali ══════════════════════════════════════════════
@@ -162,14 +174,23 @@ def main() -> None:
     # avrebbe prodotto un campione completamente disgiunto dal precedente,
     # buttando via i giudizi espressi. Non si cambia lo strumento di
     # campionamento dopo aver raccolto i dati.
-    campione = random.Random(args.seme).sample(sorted(ci.keys()),
-                                               min(args.n, len(ci)))
+    # Le competenze campione si estraggono dall'indice indicato da --campione-da
+    # (se presente), così due indici diversi si confrontano sulle stesse competenze.
+    if args.campione_da:
+        base_path = Path(args.campione_da)
+        if not base_path.is_absolute():
+            base_path = BASE_DIR / base_path
+        chiavi_campione = sorted(json.loads(base_path.read_text(encoding="utf-8")).keys())
+    else:
+        chiavi_campione = sorted(ci.keys())
+    campione = random.Random(args.seme).sample(chiavi_campione,
+                                               min(args.n, len(chiavi_campione)))
 
     # Recupero dei giudizi già espressi. Sovrascrivere il file cancellerebbe
     # ore di lettura: le marcature vengono rilette dal file esistente e
     # riapplicate per coppia (competenza, titolo del corso).
     giudizi: dict[tuple[str, str], str] = {}
-    precedente = Path(args.out)
+    precedente = Path(args.giudizi_da) if args.giudizi_da else Path(args.out)
     if precedente.exists():
         testo = precedente.read_text(encoding="utf-8")
         titolo_corrente = None
@@ -205,7 +226,8 @@ def main() -> None:
         "# Revisione a mano delle raccomandazioni di corsi",
         "",
         f"Campione di {len(campione)} competenze estratte con seme {args.seme} "
-        f"da `config/course_index.json`.",
+        f"da `{(Path(args.campione_da).name if args.campione_da else indice_path.name)}`; "
+        f"corsi proposti da `{indice_path.name}`.",
         "",
         "## Come compilare",
         "",
@@ -236,7 +258,9 @@ def main() -> None:
         if descr:
             righe.append(f"> {descr.strip()}")
             righe.append("")
-        for c in ci[sid][: args.corsi_per_skill]:
+        if not ci.get(sid):
+            righe.append("- (nessun corso nell'indice per questa competenza)")
+        for c in ci.get(sid, [])[: args.corsi_per_skill]:
             titolo = c.get("title", "?")
             marca = giudizi.get((etich, titolo), " ")
             righe.append(
