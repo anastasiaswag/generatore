@@ -1,0 +1,106 @@
+{
+  "data": "2026-12-07",
+  "modello": "intfloat/multilingual-e5-base",
+  "file_giudizi": [
+    "docs/revisione_corsi.md",
+    "docs/revisione_corsi_pulito.md"
+  ],
+  "giudizi_letti": {
+    "revisione_corsi.md": 65,
+    "revisione_corsi_pulito.md": 62
+  },
+  "coppie_uniche": 79,
+  "doppioni_tolti": 48,
+  "coppie_in_disaccordo": 0,
+  "coppie_non_trovate_nel_csv": 0,
+  "coppie_usate": 79,
+  "conteggi": {
+    "S": 14,
+    "P": 20,
+    "N": 45
+  },
+  "competenze": 30,
+  "medie": {
+    "S": {
+      "similarita_testo": 0.8034,
+      "esco_match_score": 0.8696
+    },
+    "P": {
+      "similarita_testo": 0.779,
+      "esco_match_score": 0.8755
+    },
+    "N": {
+      "similarita_testo": 0.7693,
+      "esco_match_score": 0.8704
+    }
+  },
+  "bootstrap": {
+    "ripetizioni": 5000,
+    "seme": 0,
+    "unita": "competenza"
+  },
+  "confronti": {
+    "S contro resto": {
+      "positivi": 14,
+      "negativi": 65,
+      "auc_similarita_testo": 0.867,
+      "ic95_similarita_testo": [
+        0.6861,
+        0.9798
+      ],
+      "auc_esco_match_score": 0.4451,
+      "ic95_esco_match_score": [
+        0.251,
+        0.6849
+      ],
+      "differenza": 0.422,
+      "ic95_differenza": [
+        0.102,
+        0.6492
+      ]
+    },
+    "S+P contro N": {
+      "positivi": 34,
+      "negativi": 45,
+      "auc_similarita_testo": 0.7314,
+      "ic95_similarita_testo": [
+        0.5693,
+        0.8844
+      ],
+      "auc_esco_match_score": 0.5369,
+      "ic95_esco_match_score": [
+        0.3754,
+        0.7174
+      ],
+      "differenza": 0.1944,
+      "ic95_differenza": [
+        -0.0772,
+        0.4529
+      ]
+    },
+    "S contro N": {
+      "positivi": 14,
+      "negativi": 45,
+      "auc_similarita_testo": 0.8905,
+      "ic95_similarita_testo": [
+        0.7205,
+        0.9961
+      ],
+      "auc_esco_match_score": 0.4714,
+      "ic95_esco_match_score": [
+        0.2748,
+        0.7247
+      ],
+      "differenza": 0.419,
+      "ic95_differenza": [
+        0.1036,
+        0.6477
+      ]
+    }
+  },
+  "stessa_competenza_S_contro_N": {
+    "competenze": 3,
+    "confronti": 10,
+    "S_piu_simile": 10.0
+  }
+}
