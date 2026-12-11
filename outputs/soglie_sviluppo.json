@@ -1,0 +1,131 @@
+{
+  "data_decisione": "2026-12-11",
+  "decisione": {
+    "analisi_principale": {
+      "soglia": null,
+      "descrizione": "nessuna soglia: primi 5 corsi in inglese per competenza"
+    },
+    "analisi_secondaria": {
+      "soglia": 0.81,
+      "descrizione": "soglia 0,81 sulla somiglianza grezza (coseno), applicata ai primi 5 corsi"
+    },
+    "nota": "Soglie scelte solo sul gruppo di sviluppo, prima di giudicare il gruppo di test. Non si cambiano dopo aver visto i risultati del test."
+  },
+  "dati_sviluppo": {
+    "fonte_giudizi": "docs/revisione_semantica_sviluppo.md",
+    "competenze": 15,
+    "coppie_giudicate": 75,
+    "S": 39,
+    "P": 13,
+    "N": 23,
+    "competenze_con_almeno_un_S": 12,
+    "competenze_senza_S": [
+      10,
+      11,
+      15
+    ],
+    "auc_similarita_grezza": {
+      "S_contro_resto": 0.757,
+      "S+P_contro_N": 0.611,
+      "S_contro_N": 0.717
+    },
+    "auc_z_similarita": {
+      "S_contro_resto": 0.618,
+      "S+P_contro_N": 0.578,
+      "S_contro_N": 0.597
+    },
+    "auc_rango": {
+      "S_contro_resto": 0.596,
+      "S+P_contro_N": 0.6,
+      "S_contro_N": 0.614
+    },
+    "tabella_soglie": [
+      {
+        "soglia": null,
+        "corsi_tenuti": 75,
+        "precisione_S": 0.52,
+        "precisione_S+P": 0.693,
+        "S_tenuti": 39,
+        "competenze_con_almeno_un_corso": 15,
+        "competenze_con_almeno_un_S_tenuto": 12
+      },
+      {
+        "soglia": 0.78,
+        "corsi_tenuti": 66,
+        "precisione_S": 0.576,
+        "precisione_S+P": 0.682,
+        "S_tenuti": 38,
+        "competenze_con_almeno_un_corso": 14,
+        "competenze_con_almeno_un_S_tenuto": 11
+      },
+      {
+        "soglia": 0.79,
+        "corsi_tenuti": 65,
+        "precisione_S": 0.569,
+        "precisione_S+P": 0.677,
+        "S_tenuti": 37,
+        "competenze_con_almeno_un_corso": 13,
+        "competenze_con_almeno_un_S_tenuto": 10
+      },
+      {
+        "soglia": 0.8,
+        "corsi_tenuti": 62,
+        "precisione_S": 0.597,
+        "precisione_S+P": 0.694,
+        "S_tenuti": 37,
+        "competenze_con_almeno_un_corso": 13,
+        "competenze_con_almeno_un_S_tenuto": 10
+      },
+      {
+        "soglia": 0.805,
+        "corsi_tenuti": 49,
+        "precisione_S": 0.653,
+        "precisione_S+P": 0.755,
+        "S_tenuti": 32,
+        "competenze_con_almeno_un_corso": 12,
+        "competenze_con_almeno_un_S_tenuto": 9
+      },
+      {
+        "soglia": 0.81,
+        "corsi_tenuti": 35,
+        "precisione_S": 0.743,
+        "precisione_S+P": 0.8,
+        "S_tenuti": 26,
+        "competenze_con_almeno_un_corso": 12,
+        "competenze_con_almeno_un_S_tenuto": 9
+      },
+      {
+        "soglia": 0.815,
+        "corsi_tenuti": 21,
+        "precisione_S": 0.762,
+        "precisione_S+P": 0.81,
+        "S_tenuti": 16,
+        "competenze_con_almeno_un_corso": 7,
+        "competenze_con_almeno_un_S_tenuto": 6
+      },
+      {
+        "soglia": 0.82,
+        "corsi_tenuti": 13,
+        "precisione_S": 0.769,
+        "precisione_S+P": 0.846,
+        "S_tenuti": 10,
+        "competenze_con_almeno_un_corso": 6,
+        "competenze_con_almeno_un_S_tenuto": 4
+      },
+      {
+        "soglia": 0.83,
+        "corsi_tenuti": 2,
+        "precisione_S": 1.0,
+        "precisione_S+P": 1.0,
+        "S_tenuti": 2,
+        "competenze_con_almeno_un_corso": 2,
+        "competenze_con_almeno_un_S_tenuto": 2
+      }
+    ],
+    "motivazione": [
+      "La somiglianza grezza ordina i corsi meglio del punteggio normalizzato z, che viene scartato.",
+      "Le competenze senza corsi pertinenti hanno punteggi simili alle altre (0,80-0,82): nessuna soglia le riconosce senza togliere corsi pertinenti ad altre competenze.",
+      "Per questo l'analisi principale non usa soglie; 0,81 e' l'alternativa piu' precisa ma con meno corsi e meno competenze coperte."
+    ]
+  }
+}
