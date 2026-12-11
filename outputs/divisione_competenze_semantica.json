@@ -1,0 +1,177 @@
+{
+  "seme": 2026,
+  "origine": "30 competenze di docs/revisione_corsi_pulito.md (random.sample seme 42 su config/course_index.json)",
+  "sviluppo": [
+    {
+      "id": "eee58e6d-4587-42f0-b9a0-fe055cfe2044",
+      "label": "creare le animazioni",
+      "n_revisione_pulito": 4
+    },
+    {
+      "id": "2d1b62ac-3786-4b54-bf4b-a98ba115979b",
+      "label": "tecniche di marketing dei tessuti",
+      "n_revisione_pulito": 8
+    },
+    {
+      "id": "d763af4e-9132-4596-a537-6a82410169ce",
+      "label": "effettuare controlli sui dipendenti",
+      "n_revisione_pulito": 11
+    },
+    {
+      "id": "1c460d2d-90c6-4fc9-ad49-febb6e15605a",
+      "label": "strategie di determinazione del prezzo",
+      "n_revisione_pulito": 14
+    },
+    {
+      "id": "bd698bbe-7003-4508-b422-46c2ff4d5e95",
+      "label": "concetti di strategia aziendale",
+      "n_revisione_pulito": 15
+    },
+    {
+      "id": "8622f74f-61b7-4664-862a-7c1dea8041f0",
+      "label": "knowledge management",
+      "n_revisione_pulito": 16
+    },
+    {
+      "id": "0bca9840-478a-40fd-a6c3-c8cc923add98",
+      "label": "sviluppare i piani di gestione",
+      "n_revisione_pulito": 17
+    },
+    {
+      "id": "0b0c4b57-9034-490f-9071-5f761ec93d38",
+      "label": "Cristianesimo",
+      "n_revisione_pulito": 18
+    },
+    {
+      "id": "1f1d2ff8-c4c1-45cc-9812-6a7ee84a73cb",
+      "label": "guidare un gruppo",
+      "n_revisione_pulito": 19
+    },
+    {
+      "id": "486e0580-470f-42a2-bd6d-ec940c239a9b",
+      "label": "analizzare i requisiti di imballaggio",
+      "n_revisione_pulito": 20
+    },
+    {
+      "id": "4c5d616e-f6d8-4fb4-8ce6-89a4b048b916",
+      "label": "creare materiali per la formazione",
+      "n_revisione_pulito": 21
+    },
+    {
+      "id": "c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+      "label": "dimostrare competenze a livello interculturale",
+      "n_revisione_pulito": 23
+    },
+    {
+      "id": "4238dbb8-2ada-43a6-b33b-f2eb98825b49",
+      "label": "prepare the assessment of prior learning",
+      "n_revisione_pulito": 26
+    },
+    {
+      "id": "d08f7568-bdd8-4073-8a86-a65673f2b242",
+      "label": "biosicurezza delle risorse acquatiche",
+      "n_revisione_pulito": 28
+    },
+    {
+      "id": "ad7dbf6b-7c37-42c0-8566-328249a3d21d",
+      "label": "metodi di ricerca e di indagine",
+      "n_revisione_pulito": 30
+    }
+  ],
+  "test": [
+    {
+      "id": "cd9d2306-e3fe-4a1d-8f4b-6d6513cf17c3",
+      "label": "preparare il documento di autorizzazione alle operazioni di volo",
+      "n_revisione_pulito": 1
+    },
+    {
+      "id": "2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1",
+      "label": "eseguire il debug di un software",
+      "n_revisione_pulito": 2
+    },
+    {
+      "id": "09f4c52b-ac72-4f0e-a8ae-78bb1d7bffba",
+      "label": "software di trasporto relativo a un sistema ERP",
+      "n_revisione_pulito": 3
+    },
+    {
+      "id": "5889c7dd-d33d-4cda-93d6-84b61577cc98",
+      "label": "eseguire un intervento chirurgico agli occhi",
+      "n_revisione_pulito": 5
+    },
+    {
+      "id": "5063a99f-975b-4a7c-85e3-69ecb375b4d3",
+      "label": "governance di internet",
+      "n_revisione_pulito": 6
+    },
+    {
+      "id": "49a5effb-e497-4dba-afb9-c6c354882b22",
+      "label": "carne halal",
+      "n_revisione_pulito": 7
+    },
+    {
+      "id": "ed1d8bd4-cd2a-4c64-b665-56d70651026c",
+      "label": "sviluppo di prototipazione",
+      "n_revisione_pulito": 9
+    },
+    {
+      "id": "2206af0c-3deb-48c5-a544-b9983d347da3",
+      "label": "rispondere alle richieste di preventivi",
+      "n_revisione_pulito": 10
+    },
+    {
+      "id": "ee6cf279-3609-4fcd-a6bd-c9da3757f027",
+      "label": "processo di pultrusione",
+      "n_revisione_pulito": 12
+    },
+    {
+      "id": "ad90e34e-9079-40d5-bbda-7fc291f86a20",
+      "label": "tipi di motore a vapore",
+      "n_revisione_pulito": 13
+    },
+    {
+      "id": "a0380e94-61dc-4dc4-b1f8-61d768fbc6db",
+      "label": "oggetto di coaching",
+      "n_revisione_pulito": 22
+    },
+    {
+      "id": "0a52bed5-fd29-45fb-aba6-e32bccfda1c1",
+      "label": "plan migration to cloud",
+      "n_revisione_pulito": 24
+    },
+    {
+      "id": "b22828a8-18e7-4639-8fbd-f2b33594382d",
+      "label": "raccogliere le statistiche sulle cartelle cliniche",
+      "n_revisione_pulito": 25
+    },
+    {
+      "id": "e5beeff8-7c98-490a-ae2c-16fbb6a87305",
+      "label": "manage keys for data protection",
+      "n_revisione_pulito": 27
+    },
+    {
+      "id": "e0cfe83a-17d7-4015-a427-bd3986f27b42",
+      "label": "tecnologia di laboratorio medico",
+      "n_revisione_pulito": 29
+    }
+  ],
+  "conteggi": {
+    "sviluppo": {
+      "competenze": 15,
+      "coppie": 75,
+      "giudizi_riportati": 2,
+      "giudizi_nuovi": 73
+    },
+    "test": {
+      "competenze": 15,
+      "coppie": 75,
+      "giudizi_riportati": 5,
+      "giudizi_nuovi": 70
+    }
+  },
+  "lingue": [
+    "en"
+  ],
+  "corsi_per_competenza": 5,
+  "conflitti_giudizi_precedenti": 0
+}

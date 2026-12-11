@@ -32,6 +32,9 @@ outputs/cert_sezione.json
 *_cache.pt
 *_meta.json
 *_pref.json
+# Vettori dei corsi Coursera (circa 10 MB): si rigenerano con
+# python src/build_course_embeddings.py
+config/course_embeddings.npz
 
 # ──────────────────────────────────────────────────────────────────────
 # AMBIENTI E TEMPORANEI
